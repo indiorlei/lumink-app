@@ -12,14 +12,15 @@ enum PDFPageRenderer {
     }
 
     /// Tamanho visível da página (considerando rotação), em pontos.
-    static func displaySize(_ page: PDFPage) -> CGSize {
-        let box = page.bounds(for: .mediaBox)
+    static func displaySize(_ page: PDFPage, box: PDFDisplayBox = .mediaBox) -> CGSize {
+        let box = page.bounds(for: box)
         return page.rotation % 180 != 0 ? CGSize(width: box.height, height: box.width) : box.size
     }
 
     /// Renderiza a página com a altura indicada (em pixels), fundo branco.
-    static func render(_ page: PDFPage, height: CGFloat, grayscale: Bool = false) throws -> CGImage {
-        let size = displaySize(page)
+    static func render(_ page: PDFPage, height: CGFloat, grayscale: Bool = false,
+                       box: PDFDisplayBox = .mediaBox) throws -> CGImage {
+        let size = displaySize(page, box: box)
         let scale = height / size.height
         let w = max(1, Int((size.width * scale).rounded())), h = max(1, Int(height.rounded()))
         let space = grayscale ? CGColorSpaceCreateDeviceGray() : CGColorSpace(name: CGColorSpace.sRGB)!
@@ -31,7 +32,7 @@ enum PDFPageRenderer {
         ctx.fill(CGRect(x: 0, y: 0, width: w, height: h))
         ctx.interpolationQuality = .high
         ctx.scaleBy(x: scale, y: scale)
-        page.draw(with: .mediaBox, to: ctx)
+        page.draw(with: box, to: ctx)
         guard let image = ctx.makeImage() else { throw RenderError.failed(index) }
         return image
     }

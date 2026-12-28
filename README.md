@@ -154,6 +154,11 @@ uma regex para números de página soltos, `--enable-heuristics` (junta linhas,
 remove hifenização), perfil `kindle_pw3`, EPUB 3, título, autor e idioma. O
 progresso vem das linhas `NN%` do stdout.
 
+**Capa.** O `CoverExtractor` renderiza a primeira página do PDF que não esteja
+em branco (entre as três primeiras) e passa a imagem ao Calibre (`--cover`). As
+margens só são cortadas quando a arte é um retângulo cheio com formato de capa.
+Se as três estiverem em branco, fica a capa genérica do Calibre.
+
 **Compressão.** O app descompacta o EPUB e processa as imagens em paralelo
 (ImageIO). Elas são redimensionadas para no máximo N px de altura; os JPEGs são
 reencodados; PNGs opacos de 40 KB ou mais viram JPEG (a transparência é
@@ -224,6 +229,7 @@ Sources/Lumink/
   ViewModels/  QueueViewModel (fila serial), SettingsViewModel
   Views/       MainView, DropZoneView, JobRowView, MetadataEditor, DependencyBanner, SettingsView
   Services/    ProcessRunner, DependencyChecker, PDFAnalyzer, PDFPageRenderer,
+               CoverExtractor,
                OCRService, OCRmyPDFEngine, VisionOCREngine, TextLayerPDFBuilder,
                CalibreConverter, ImageModeConverter, EPUBArchive, EPUBCompressor,
                ImageRecompressor, ImageEncoder, MailComposer, MailSender, KeychainStore

@@ -8,6 +8,12 @@ o projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Corrigido
+
+- A capa do EPUB agora é a do próprio PDF (primeira página que não esteja em
+  branco), sem as margens em volta da arte. Antes, o Calibre gerava uma capa
+  genérica só com título e autor.
+
 ## [1.1.0] - 2026-11-08
 
 ### Adicionado

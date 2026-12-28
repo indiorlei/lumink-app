@@ -9,6 +9,8 @@ struct CalibreConverter: Sendable {
         var author: String
         /// ISO 639-1, ex.: "pt", "en".
         var language: String
+        /// Imagem da capa. `nil` = o Calibre gera uma genérica.
+        var cover: URL?
     }
 
     func convert(pdf: URL, to epub: URL, options: Options,
@@ -37,6 +39,9 @@ struct CalibreConverter: Sendable {
         ]
         if !options.author.trimmingCharacters(in: .whitespaces).isEmpty {
             args += ["--authors", options.author]
+        }
+        if let cover = options.cover {
+            args += ["--cover", cover.path, "--preserve-cover-aspect-ratio"]
         }
         Log.convert.info("Convertendo \(pdf.lastPathComponent, privacy: .public)")
         try await ProcessRunner.runChecked(executable, args, tool: "ebook-convert") { line in

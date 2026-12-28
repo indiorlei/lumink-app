@@ -67,9 +67,12 @@ struct BookPipeline: Sendable {
             guard let calibre = DependencyChecker.findCalibre(configured: config.calibrePath) else {
                 throw PipelineError.calibreMissing
             }
+            // Sempre do PDF original: o do OCR pode ter perdido cor ou qualidade.
+            let coverFile = workspace.file("capa.jpg")
+            let cover = CoverExtractor.extract(from: source, to: coverFile) ? coverFile : nil
             try await CalibreConverter(executable: calibre).convert(
                 pdf: pdfForConversion, to: epub,
-                options: .init(title: meta.title, author: meta.author, language: bookLanguage)
+                options: .init(title: meta.title, author: meta.author, language: bookLanguage, cover: cover)
             ) { reporter.progress($0, in: .converting) }
         }
         try Task.checkCancellation()
