@@ -19,6 +19,19 @@ struct ReleaseNote: Identifiable, Sendable {
 enum ReleaseNotes {
     static let all: [ReleaseNote] = [
         ReleaseNote(
+            version: "1.1.1",
+            date: loc("28 de dezembro de 2026", "December 28, 2026"),
+            headline: loc("A capa certa em cada livro", "The right cover on every book"),
+            sections: [
+                .init(title: loc("Capas", "Covers"), items: [
+                    loc("O EPUB agora usa a capa do próprio PDF, sem as margens em volta da arte. Antes, saía uma capa genérica só com título e autor.",
+                        "The EPUB now uses the PDF's own cover, without the margins around the artwork. Before, it got a generic cover with just the title and author."),
+                    loc("Para trocar a capa de um livro que você já converteu, converta o PDF de novo.",
+                        "To update the cover of a book you already converted, convert the PDF again."),
+                ]),
+            ]
+        ),
+        ReleaseNote(
             version: "1.1",
             date: loc("8 de novembro de 2026", "November 8, 2026"),
             headline: loc("Envio sem senha e o Lumink em inglês", "Password-free delivery, and Lumink in English"),

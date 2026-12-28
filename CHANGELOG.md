@@ -8,6 +8,8 @@ o projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.1.1] - 2026-12-28
+
 ### Corrigido
 
 - A capa do EPUB agora é a do próprio PDF (primeira página que não esteja em
@@ -142,6 +144,7 @@ livro em PDF, converte para EPUB, comprime e envia para o Kindle.
 - O OCR do Vision é bem mais lento que o do ocrmypdf.
 - O envio exige configurar o SMTP e uma senha de app.
 
-[Não lançado]: https://github.com/indiorlei/lumink-app/compare/v1.1.0...HEAD
+[Não lançado]: https://github.com/indiorlei/lumink-app/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/indiorlei/lumink-app/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/indiorlei/lumink-app/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/indiorlei/lumink-app/releases/tag/v1.0.0
